@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.12.1-management
+    container_name: rabbitmq-dev
+    hostname: rabbitmq-dev
+    ports:
+      - "5672:5672"     # AMQP
+      - "15672:15672"   # Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: devuser
+      RABBITMQ_DEFAULT_PASS: devpassword
+      RABBITMQ_DEFAULT_VHOST: /
+      RABBITMQ_LOAD_DEFINITIONS: /etc/rabbitmq/definitions.json
+    volumes:
+      - ./rabbit/rabbit_oldp-rabbitmq01_2026-4-23.json:/etc/rabbitmq/definitions.json:ro
+    networks:
+      - dev-net
+
+networks:
+  dev-net:
+    driver: bridge
